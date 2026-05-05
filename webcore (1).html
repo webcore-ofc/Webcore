@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebCore — Soluções Digitais em Angola</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #030712;
+  --bg2: #0a0f1e;
+  --bg3: #0d1526;
+  --surface: #111827;
+  --surface2: #1a2234;
+  --border: #1e2d47;
+  --border2: #243554;
+  --neon: #00e5ff;
+  --neon2: #00b4d8;
+  --neon-dim: rgba(0,229,255,0.08);
+  --neon-glow: rgba(0,229,255,0.25);
+  --green: #00ff88;
+  --green-dim: rgba(0,255,136,0.08);
+  --white: #f0f6ff;
+  --muted: #8899bb;
+  --muted2: #5c6f8a;
+  --accent: #3b82f6;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ─── NOISE TEXTURE ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 68px;
+  background: rgba(3,7,18,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 12px var(--neon);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--neon);
+  color: #000 !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  font-size: 0.85rem !important;
+  transition: all 0.2s !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 0 20px var(--neon-glow); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ─── SECTIONS ─── */
+section { position: relative; z-index: 1; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 5% 80px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(0,229,255,0.06) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0,255,136,0.04) 0%, transparent 50%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.3;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--neon-dim);
+  border: 1px solid rgba(0,229,255,0.2);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 0.78rem;
+  color: var(--neon);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.6s ease both;
+}
+
+.badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.hero h1 .line-accent {
+  background: linear-gradient(90deg, var(--neon), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--neon);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px var(--neon-glow), 0 8px 20px rgba(0,0,0,0.3); }
+
+.btn-whatsapp {
+  background: #25D366;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+.btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.3); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+.btn-ghost:hover { border-color: var(--neon); color: var(--neon); background: var(--neon-dim); }
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--white);
+  display: block;
+}
+.stat-num span { color: var(--neon); }
+.stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SECTION HEADERS ─── */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--neon);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 20px; height: 1px;
+  background: var(--neon);
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 500px;
+  line-height: 1.7;
+}
+
+/* ─── SERVICES ─── */
+#servicos {
+  padding: 100px 5%;
+  background: var(--bg2);
+}
+
+.services-header {
+  margin-bottom: 3.5rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.service-card {
+  background: var(--bg2);
+  padding: 2.5rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--neon), var(--green));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.service-card:hover { background: var(--bg3); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border2);
+  transition: all 0.3s;
+}
+
+.service-card:hover .service-icon {
+  border-color: var(--neon);
+  box-shadow: 0 0 16px var(--neon-glow);
+  background: var(--neon-dim);
+}
+
+.service-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.service-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ─── PLANS ─── */
+#planos {
+  padding: 100px 5%;
+}
+
+.plans-header { margin-bottom: 3.5rem; }
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.plan-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  position: relative;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+
+.plan-card.featured {
+  border-color: var(--neon);
+  background: linear-gradient(160deg, rgba(0,229,255,0.05) 0%, var(--surface) 50%);
+}
+
+.plan-card.featured:hover { box-shadow: 0 0 40px rgba(0,229,255,0.1); }
+
+.plan-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--neon);
+  color: #000;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.plan-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.plan-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.plan-price span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.plan-period {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.plan-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.plan-features {
+  list-style: none;
+  flex: 1;
+  margin-bottom: 2rem;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.check {
+  color: var(--green);
+  font-size: 0.85rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.cross {
+  color: var(--muted2);
+  font-size: 0.85rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.plan-features li.active { color: var(--white); }
+
+.btn-plan {
+  display: block;
+  text-align: center;
+  padding: 0.85rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+
+.btn-plan-ghost {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border2);
+}
+.btn-plan-ghost:hover { border-color: var(--neon); color: var(--neon); }
+
+.btn-plan-primary {
+  background: var(--neon);
+  color: #000;
+  border: none;
+}
+.btn-plan-primary:hover { box-shadow: 0 0 20px var(--neon-glow); transform: translateY(-1px); }
+
+/* ─── TESTIMONIALS ─── */
+#depoimentos {
+  padding: 100px 5%;
+  background: var(--bg2);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.testimonial-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.testimonial-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+.stars { color: #fbbf24; font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+
+.testimonial-text {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #000;
+  flex-shrink: 0;
+}
+
+.author-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--white);
+}
+.author-role { font-size: 0.78rem; color: var(--muted); }
+
+/* ─── DETAILED SERVICES ─── */
+#servicos-detalhes {
+  padding: 100px 5%;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child { border-bottom: none; }
+.detail-row.reverse { direction: rtl; }
+.detail-row.reverse > * { direction: ltr; }
+
+.detail-visual {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  min-height: 240px;
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, var(--neon-dim) 0%, transparent 70%);
+}
+
+.detail-content h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.detail-content p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.detail-benefits {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.detail-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  margin-bottom: 0.6rem;
+  color: var(--white);
+}
+
+.detail-benefits li::before {
+  content: '→';
+  color: var(--neon);
+  font-weight: 700;
+}
+
+/* ─── AREA CLIENTE ─── */
+#area-cliente {
+  padding: 100px 5%;
+  background: var(--bg2);
+}
+
+.client-area-wrapper {
+  max-width: 900px;
+  margin: 3rem auto 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.client-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.client-tab {
+  flex: 1;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+  border: none;
+  background: transparent;
+  transition: all 0.2s;
+  font-family: inherit;
+  border-bottom: 2px solid transparent;
+}
+
+.client-tab.active {
+  color: var(--neon);
+  border-bottom-color: var(--neon);
+  background: var(--neon-dim);
+}
+
+.client-panel { display: none; padding: 2.5rem; }
+.client-panel.active { display: block; }
+
+/* LOGIN PANEL */
+.login-form { max-width: 380px; margin: 0 auto; }
+
+.login-form h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.login-form p { color: var(--muted); font-size: 0.88rem; margin-bottom: 2rem; }
+
+.form-group { margin-bottom: 1.2rem; }
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.form-input:focus { border-color: var(--neon); box-shadow: 0 0 0 3px var(--neon-dim); }
+
+/* DASHBOARD PANEL */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: gap;
+}
+
+.welcome-user { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; }
+.plan-chip {
+  background: var(--neon-dim);
+  border: 1px solid rgba(0,229,255,0.25);
+  color: var(--neon);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.dash-stat {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.dash-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.dash-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+.orders-list { list-style: none; }
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+}
+
+.order-icon { font-size: 1.2rem; }
+.order-info { flex: 1; }
+.order-name { font-size: 0.88rem; font-weight: 600; }
+.order-date { font-size: 0.76rem; color: var(--muted); }
+
+.status-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-done { background: rgba(0,255,136,0.1); color: var(--green); }
+.status-progress { background: rgba(251,191,36,0.1); color: #fbbf24; }
+
+.btn-download {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--neon);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-download:hover { background: var(--neon-dim); border-color: var(--neon); }
+
+/* ─── CONTACT ─── */
+#contato {
+  padding: 100px 5%;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 900px;
+  margin: 3rem auto 0;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.contact-info p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.contact-item-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border: 1px solid var(--border2);
+  flex-shrink: 0;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+.contact-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 120px;
+  transition: all 0.2s;
+  outline: none;
+}
+.contact-textarea:focus { border-color: var(--neon); box-shadow: 0 0 0 3px var(--neon-dim); }
+
+.contact-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--white);
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.2s;
+  outline: none;
+}
+.contact-input:focus { border-color: var(--neon); box-shadow: 0 0 0 3px var(--neon-dim); }
+
+/* ─── CTA FINAL ─── */
+.cta-final {
+  padding: 100px 5%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(0,229,255,0.06) 0%, transparent 60%);
+}
+
+.cta-final .section-title { font-size: clamp(2rem, 4vw, 3.2rem); max-width: 600px; margin: 0 auto 1rem; }
+.cta-final .section-sub { margin: 0 auto 2.5rem; text-align: center; }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: var(--bg2);
+}
+
+.footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--white); }
+.footer-copy { font-size: 0.82rem; color: var(--muted); }
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.footer-links a {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--neon); }
+
+/* ─── FLOATING WHATSAPP ─── */
+.float-wa {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 56px; height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  cursor: pointer;
+  text-decoration: none;
+  z-index: 200;
+  transition: all 0.25s;
+  animation: popIn 0.5s 1s cubic-bezier(0.175,0.885,0.32,1.275) both;
+}
+.float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 68px; left: 0; right: 0; bottom: 0;
+    background: var(--bg);
+    padding: 2rem;
+    gap: 1.5rem;
+    z-index: 99;
+  }
+
+  .nav-links.open a { font-size: 1.2rem; color: var(--white); }
+
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  .stat-item { flex: 1; min-width: 100px; }
+
+  .detail-row { grid-template-columns: 1fr; gap: 2rem; }
+  .detail-row.reverse { direction: ltr; }
+
+  .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+
+  footer { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .plans-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ─── ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── MOBILE MENU ─── */
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-dot"></div>
+    WebCore
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#depoimentos">Clientes</a></li>
+    <li><a href="#area-cliente">Área do Cliente</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="#area-cliente" class="nav-cta">Entrar</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative;z-index:1;width:100%;max-width:900px;margin:0 auto;">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Soluções Digitais para Angola
+    </div>
+    <h1>
+      Transformamos ideias
+      <span class="line-accent">em negócios digitais</span>
+    </h1>
+    <p class="hero-sub">
+      Da criação do seu site ao design profissional — entregamos resultados reais para empreendedores e profissionais angolanos que querem crescer online.
+    </p>
+    <div class="hero-actions">
+      <a href="#planos" class="btn-primary">
+        ⚡ Começar Agora
+      </a>
+      <a href="https://wa.me/244946314165?text=Olá! Quero saber mais sobre os serviços da WebCore." target="_blank" class="btn-whatsapp">
+        💬 Falar no WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">+<span>120</span></span>
+        <div class="stat-label">Clientes Ativos</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num"><span>98</span>%</span>
+        <div class="stat-label">Satisfação</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">+<span>250</span></span>
+        <div class="stat-label">Projetos Entregues</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num"><span>3</span></span>
+        <div class="stat-label">Anos no Mercado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="servicos">
+  <div class="reveal">
+    <div class="services-header">
+      <div class="section-tag">Serviços</div>
+      <h2 class="section-title">Tudo o que o seu negócio precisa</h2>
+      <p class="section-sub">Soluções completas de presença digital, design e gestão para você focar no que importa: crescer.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Criação de Sites Profissionais</h3>
+        <p>Sites modernos, rápidos e otimizados para converter visitantes em clientes. Desenvolvidos com as melhores tecnologias do mercado.</p>
+        <span class="service-tag">Web Design</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Design Gráfico</h3>
+        <p>Logótipos, flyers, banners e identidade visual completa que representa a sua marca com profissionalismo e criatividade.</p>
+        <span class="service-tag">Branding</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📄</div>
+        <h3>Criação de CV Profissional</h3>
+        <p>CVs modernos e impactantes que destacam as suas competências e aumentam as suas chances de conseguir o emprego desejado.</p>
+        <span class="service-tag">Carreira</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <h3>Gestão Digital & Marketing</h3>
+        <p>Gestão de redes sociais, publicidade digital e estratégias de marketing focadas em resultados reais para o seu negócio.</p>
+        <span class="service-tag">Marketing</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Suporte Técnico Contínuo</h3>
+        <p>Atualizações, manutenção e suporte dedicado para garantir que a sua presença digital funcione sempre na perfeição.</p>
+        <span class="service-tag">Suporte</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☁️</div>
+        <h3>Plataforma de Cliente</h3>
+        <p>Área exclusiva com acesso aos seus projetos, downloads e acompanhamento de pedidos em tempo real.</p>
+        <span class="service-tag">SaaS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES DETAILED ─── -->
+<section id="servicos-detalhes">
+  <div class="reveal">
+    <div class="section-tag">Detalhes</div>
+    <h2 class="section-title">Como trabalhamos</h2>
+  </div>
+
+  <div class="detail-row reveal">
+    <div class="detail-visual">🌐</div>
+    <div class="detail-content">
+      <h3>Sites que vendem por você</h3>
+      <p>Criamos websites profissionais otimizados para resultados reais. Não apenas bonitos — projetados para converter visitantes em clientes pagantes.</p>
+      <ul class="detail-benefits">
+        <li>Design personalizado e exclusivo</li>
+        <li>Otimização para Google (SEO)</li>
+        <li>100% responsivo para mobile</li>
+        <li>Carregamento ultra-rápido</li>
+        <li>Entrega em até 7 dias úteis</li>
+      </ul>
+      <a href="https://wa.me/244946314165" target="_blank" class="btn-primary" style="display:inline-flex;">Pedir meu site →</a>
+    </div>
+  </div>
+
+  <div class="detail-row reverse reveal">
+    <div class="detail-visual">🎨</div>
+    <div class="detail-content">
+      <h3>Design que comunica valor</h3>
+      <p>Uma identidade visual forte é o que separa negócios amadores de marcas profissionais. Criamos designs que fazem os seus clientes confiarem em si.</p>
+      <ul class="detail-benefits">
+        <li>Logótipos únicos e exclusivos</li>
+        <li>Flyers e materiais de marketing</li>
+        <li>Manual de identidade visual</li>
+        <li>Formatos para digital e impressão</li>
+        <li>Revisões ilimitadas até aprovar</li>
+      </ul>
+      <a href="https://wa.me/244946314165" target="_blank" class="btn-primary" style="display:inline-flex;">Criar minha marca →</a>
+    </div>
+  </div>
+
+  <div class="detail-row reveal">
+    <div class="detail-visual">📄</div>
+    <div class="detail-content">
+      <h3>CV que abre portas</h3>
+      <p>O seu currículo é a sua primeira impressão. Transformamos as suas experiências num documento profissional que se destaca na pilha dos recrutadores.</p>
+      <ul class="detail-benefits">
+        <li>Layout moderno e profissional</li>
+        <li>Otimizado para ATS (sistemas de RH)</li>
+        <li>Versão em PT e EN disponível</li>
+        <li>Formato PDF de alta qualidade</li>
+        <li>Entrega em 24 horas</li>
+      </ul>
+      <a href="https://wa.me/244946314165" target="_blank" class="btn-primary" style="display:inline-flex;">Criar meu CV →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PLANS ─── -->
+<section id="planos" style="background: var(--bg2); padding: 100px 5%;">
+  <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+    <div class="section-tag" style="justify-content:center;">Assinaturas</div>
+    <h2 class="section-title">Planos para cada fase do seu negócio</h2>
+    <p class="section-sub" style="margin:0 auto;">Escolha o plano ideal, cancele quando quiser. Sem contratos longos, sem surpresas.</p>
+  </div>
+
+  <div class="plans-grid reveal">
+    <!-- BÁSICO -->
+    <div class="plan-card">
+      <div class="plan-name">Básico</div>
+      <div class="plan-price">98.000 <span>Kz</span></div>
+      <div class="plan-period">por mês · faturado mensalmente</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="active"><span class="check">✓</span> 1 site profissional</li>
+        <li class="active"><span class="check">✓</span> Hospedagem incluída</li>
+        <li class="active"><span class="check">✓</span> 1 logótipo</li>
+        <li class="active"><span class="check">✓</span> 1 CV profissional/mês</li>
+        <li class="active"><span class="check">✓</span> Suporte via WhatsApp</li>
+        <li><span class="cross">✗</span> Domínio personalizado</li>
+        <li><span class="cross">✗</span> Gestão de redes sociais</li>
+        <li><span class="cross">✗</span> Relatórios mensais</li>
+      </ul>
+      <a href="https://wa.me/244946314165?text=Quero contratar o Plano Básico da WebCore." target="_blank" class="btn-plan btn-plan-ghost">Começar no Básico</a>
+    </div>
+
+    <!-- PRO -->
+    <div class="plan-card featured">
+      <div class="plan-badge">⭐ Mais Popular</div>
+      <div class="plan-name" style="color:var(--neon);">Pro</div>
+      <div class="plan-price">150.000 <span>Kz</span></div>
+      <div class="plan-period">por mês · faturado mensalmente</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="active"><span class="check">✓</span> Tudo do plano Básico</li>
+        <li class="active"><span class="check">✓</span> Site com até 10 páginas</li>
+        <li class="active"><span class="check">✓</span> Gestão de 2 redes sociais</li>
+        <li class="active"><span class="check">✓</span> 8 posts/mês criados para si</li>
+        <li class="active"><span class="check">✓</span> 2 CVs profissionais/mês</li>
+        <li class="active"><span class="check">✓</span> Relatório mensal de desempenho</li>
+        <li class="active"><span class="check">✓</span> Prioridade no suporte</li>
+        <li><span class="cross">✗</span> Publicidade paga (Google/Meta)</li>
+      </ul>
+      <a href="https://wa.me/244946314165?text=Quero contratar o Plano Pro da WebCore." target="_blank" class="btn-plan btn-plan-primary">Assinar o Pro Agora</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="plan-card">
+      <div class="plan-name">Premium</div>
+      <div class="plan-price">178.000 <span>Kz</span></div>
+      <div class="plan-period">por mês · faturado mensalmente</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="active"><span class="check">✓</span> Tudo do plano Pro</li>
+        <li class="active"><span class="check">✓</span> Site ilimitado (e-commerce)</li>
+        <li class="active"><span class="check">✓</span> Gestão de todas redes sociais</li>
+        <li class="active"><span class="check">✓</span> Gestão de publicidade paga</li>
+        <li class="active"><span class="check">✓</span> CVs ilimitados</li>
+        <li class="active"><span class="check">✓</span> Gestor de conta dedicado</li>
+        <li class="active"><span class="check">✓</span> Reuniões estratégicas mensais</li>
+        <li class="active"><span class="check">✓</span> Suporte 24/7 via WhatsApp</li>
+      </ul>
+      <a href="https://wa.me/244946314165?text=Quero contratar o Plano Premium da WebCore." target="_blank" class="btn-plan btn-plan-ghost">Quero o Premium</a>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:var(--muted);font-size:0.82rem;margin-top:1.5rem;position:relative;">
+    💳 Pagamento via transferência bancária, TPA ou Multicaixa Express · Sem permanência mínima
+  </p>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="depoimentos">
+  <div style="padding: 100px 5%;">
+    <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
+      <div class="section-tag" style="justify-content:center;">Depoimentos</div>
+      <h2 class="section-title">O que os nossos clientes dizem</h2>
+      <p class="section-sub" style="margin:0 auto;">Resultados reais de empreendedores angolanos que escolheram a WebCore.</p>
+    </div>
+
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"A WebCore transformou completamente o meu negócio. Em 2 semanas já tinha o site no ar e comecei a receber clientes pelo Google. Investimento que valeu cada kwanza."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: linear-gradient(135deg, #00e5ff, #00b4d8);">JM</div>
+          <div>
+            <div class="author-name">João Menezes</div>
+            <div class="author-role">Dono de restaurante · Luanda</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"O meu CV ficou tão profissional que consegui uma entrevista em menos de uma semana após enviar. Agora trabalho numa das melhores empresas de Luanda. Obrigada, WebCore!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: linear-gradient(135deg, #00ff88, #00b4d8);">AS</div>
+          <div>
+            <div class="author-name">Ana Sofia Carvalho</div>
+            <div class="author-role">Gestora de Marketing · Luanda</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Assino o plano Pro há 6 meses. A gestão das redes sociais e o site profissional fizeram as vendas da minha loja crescerem mais de 40%. Recomendo sem hesitação."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: linear-gradient(135deg, #6366f1, #00e5ff);">PL</div>
+          <div>
+            <div class="author-name">Pedro Lopes</div>
+            <div class="author-role">Empreendedor · Benguela</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ÁREA DO CLIENTE ─── -->
+<section id="area-cliente" style="background: var(--bg2);">
+  <div style="padding: 100px 5%;">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem;">
+      <div class="section-tag" style="justify-content:center;">Portal</div>
+      <h2 class="section-title">Área do Cliente</h2>
+      <p class="section-sub" style="margin:0 auto;">Aceda aos seus projetos, faça download dos seus ficheiros e acompanhe os seus pedidos.</p>
+    </div>
+
+    <div class="client-area-wrapper reveal">
+      <div class="client-tabs">
+        <button class="client-tab active" onclick="switchTab('login')">🔐 Entrar</button>
+        <button class="client-tab" onclick="switchTab('dashboard')">📊 Painel (Demo)</button>
+        <button class="client-tab" onclick="switchTab('downloads')">📁 Downloads (Demo)</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="client-panel active" id="tab-login">
+        <div class="login-form">
+          <h3>Bem-vindo de volta</h3>
+          <p>Entre na sua conta para aceder aos seus serviços.</p>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" class="form-input" placeholder="o.seu@email.com">
+          </div>
+          <div class="form-group">
+            <label>Palavra-passe</label>
+            <input type="password" class="form-input" placeholder="••••••••">
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;" onclick="switchTab('dashboard')">
+            Entrar na Conta →
+          </button>
+          <p style="text-align:center;margin-top:1rem;font-size:0.82rem;color:var(--muted);">
+            Ainda não tem conta? <a href="https://wa.me/244946314165" target="_blank" style="color:var(--neon);text-decoration:none;">Fale connosco</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="client-panel" id="tab-dashboard">
+        <div class="dashboard-header">
+          <div>
+            <div class="welcome-user">Olá, Pedro Lopes 👋</div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">Membro desde Janeiro 2024</div>
+          </div>
+          <span class="plan-chip">Plano Pro</span>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dash-stat">
+            <div class="dash-stat-num" style="color:var(--neon);">3</div>
+            <div class="dash-stat-label">Projetos Ativos</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-num" style="color:var(--green);">7</div>
+            <div class="dash-stat-label">Ficheiros Disponíveis</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-num">6</div>
+            <div class="dash-stat-label">Meses de Assinatura</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-num" style="color:#fbbf24;">1</div>
+            <div class="dash-stat-label">Em Progresso</div>
+          </div>
+        </div>
+        <h4 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:1rem;">Pedidos Recentes</h4>
+        <ul class="orders-list">
+          <li class="order-item">
+            <span class="order-icon">🌐</span>
+            <div class="order-info">
+              <div class="order-name">Site Loja Online</div>
+              <div class="order-date">Entregue em 12 Mar 2024</div>
+            </div>
+            <span class="status-chip status-done">Concluído</span>
+            <button class="btn-download" onclick="switchTab('downloads')">↓ Download</button>
+          </li>
+          <li class="order-item">
+            <span class="order-icon">🎨</span>
+            <div class="order-info">
+              <div class="order-name">Posts Redes Sociais — Abril</div>
+              <div class="order-date">Entregue em 28 Mar 2024</div>
+            </div>
+            <span class="status-chip status-done">Concluído</span>
+            <button class="btn-download" onclick="switchTab('downloads')">↓ Download</button>
+          </li>
+          <li class="order-item">
+            <span class="order-icon">📈</span>
+            <div class="order-info">
+              <div class="order-name">Gestão Google Ads — Maio</div>
+              <div class="order-date">Iniciado em 1 Mai 2024</div>
+            </div>
+            <span class="status-chip status-progress">Em Progresso</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- DOWNLOADS -->
+      <div class="client-panel" id="tab-downloads">
+        <h4 style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:1.5rem;">Ficheiros Disponíveis para Download</h4>
+        <ul class="orders-list">
+          <li class="order-item">
+            <span class="order-icon">📦</span>
+            <div class="order-info">
+              <div class="order-name">site-loja-online-v2.zip</div>
+              <div class="order-date">12.4 MB · Actualizado 12 Mar 2024</div>
+            </div>
+            <button class="btn-download">↓ Descarregar</button>
+          </li>
+          <li class="order-item">
+            <span class="order-icon">🖼️</span>
+            <div class="order-info">
+              <div class="order-name">posts-redes-sociais-abril.zip</div>
+              <div class="order-date">34.7 MB · Actualizado 28 Mar 2024</div>
+            </div>
+            <button class="btn-download">↓ Descarregar</button>
+          </li>
+          <li class="order-item">
+            <span class="order-icon">🎨</span>
+            <div class="order-info">
+              <div class="order-name">logotipo-final-todas-versoes.zip</div>
+              <div class="order-date">8.2 MB · Actualizado 5 Jan 2024</div>
+            </div>
+            <button class="btn-download">↓ Descarregar</button>
+          </li>
+          <li class="order-item">
+            <span class="order-icon">📄</span>
+            <div class="order-info">
+              <div class="order-name">cv-pedro-lopes-2024.pdf</div>
+              <div class="order-date">1.1 MB · Actualizado 8 Jan 2024</div>
+            </div>
+            <button class="btn-download">↓ Descarregar</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contato">
+  <div style="padding: 100px 5%;">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem;">
+      <div class="section-tag" style="justify-content:center;">Contato</div>
+      <h2 class="section-title">Pronto para começar?</h2>
+    </div>
+
+    <div class="contact-wrapper reveal">
+      <div class="contact-info">
+        <h3>Fale connosco hoje</h3>
+        <p>Não espere mais. A sua presença digital começa com uma conversa. Respondemos em menos de 2 horas nos dias úteis.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">💬</div>
+          <div>
+            <div style="font-weight:600;font-size:0.88rem;">WhatsApp (mais rápido)</div>
+            <div style="color:var(--muted);font-size:0.82rem;">+244 923 000 000</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <div style="font-weight:600;font-size:0.88rem;">E-mail</div>
+            <div style="color:var(--muted);font-size:0.82rem;">geral@webcore.ao</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div style="font-weight:600;font-size:0.88rem;">Localização</div>
+            <div style="color:var(--muted);font-size:0.82rem;">Luanda, Angola</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <div style="font-weight:600;font-size:0.88rem;">Horário de atendimento</div>
+            <div style="color:var(--muted);font-size:0.82rem;">Seg–Sex: 08h–18h · Sáb: 09h–13h</div>
+          </div>
+        </div>
+        <a href="https://wa.me/244946314165?text=Olá! Vim pelo site e quero saber mais sobre os serviços da WebCore." target="_blank" class="btn-whatsapp" style="margin-top:1.5rem;justify-content:center;">
+          💬 Iniciar Conversa no WhatsApp
+        </a>
+      </div>
+
+      <div>
+        <div class="contact-form">
+          <div>
+            <label style="display:block;font-size:0.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Nome Completo</label>
+            <input type="text" class="contact-input" placeholder="O seu nome">
+          </div>
+          <div>
+            <label style="display:block;font-size:0.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">E-mail</label>
+            <input type="email" class="contact-input" placeholder="o.seu@email.com">
+          </div>
+          <div>
+            <label style="display:block;font-size:0.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Serviço de interesse</label>
+            <select class="contact-input" style="cursor:pointer;">
+              <option value="">Selecione um serviço</option>
+              <option>Criação de Site Profissional</option>
+              <option>Design Gráfico / Logótipo</option>
+              <option>CV Profissional</option>
+              <option>Gestão Digital e Marketing</option>
+              <option>Plano de Assinatura</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:0.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Mensagem</label>
+            <textarea class="contact-textarea" placeholder="Conte-nos sobre o seu projecto ou dúvida..."></textarea>
+          </div>
+          <button class="btn-primary" style="justify-content:center;" onclick="alert('Mensagem enviada! Entraremos em contacto em breve.')">
+            Enviar Mensagem ✓
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL ─── -->
+<section class="cta-final" style="background: var(--bg2);">
+  <div class="reveal">
+    <div class="section-tag" style="justify-content:center;">Último passo</div>
+    <h2 class="section-title">A sua marca digital começa hoje</h2>
+    <p class="section-sub">Junte-se a mais de 120 empreendedores angolanos que escolheram crescer com a WebCore. Comece agora — sem risco, sem contratos longos.</p>
+    <div class="hero-actions" style="margin-top:0;">
+      <a href="#planos" class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem;">⚡ Ver Planos e Preços</a>
+      <a href="https://wa.me/244946314165" target="_blank" class="btn-whatsapp" style="font-size:1rem;padding:1rem 2.5rem;">💬 Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <a href="#" class="footer-logo">
+    <span style="color:var(--neon);">Web</span>Core
+  </a>
+  <p class="footer-copy">© 2024 WebCore Angola · Todos os direitos reservados</p>
+  <ul class="footer-links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#contato">Contacto</a></li>
+  </ul>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/244946314165?text=Olá! Vim pelo site da WebCore e gostaria de mais informações." target="_blank" class="float-wa" title="Falar no WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// ─── NAV SCROLL
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 20) {
+    nav.style.background = 'rgba(3,7,18,0.95)';
+  } else {
+    nav.style.background = 'rgba(3,7,18,0.85)';
+  }
+});
+
+// ─── HAMBURGER
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// ─── REVEAL ON SCROLL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(r => observer.observe(r));
+
+// ─── CLIENT TABS
+function switchTab(name) {
+  document.querySelectorAll('.client-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.client-panel').forEach(p => p.classList.remove('active'));
+
+  const tabs = { login: 0, dashboard: 1, downloads: 2 };
+  document.querySelectorAll('.client-tab')[tabs[name]].classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ─── SMOOTH COUNTER ANIMATION
+function animateCounter(el, target) {
+  let current = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(current);
+  }, 16);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const spans = e.target.querySelectorAll('.stat-num span');
+      spans.forEach(span => {
+        const val = parseInt(span.textContent);
+        animateCounter(span, val);
+      });
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) counterObserver.observe(heroStats);
+</script>
+</body>
+</html>
